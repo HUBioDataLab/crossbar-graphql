@@ -741,7 +741,7 @@ type Protein_interacts_with_protein @relationshipProperties {
   intact_score: Float
   interaction_type: String
   method: String
-  pubmed_id: [String!]
+  pubmed_ids: [String!]
   source: [String!]
   string_combined_score: Int
   string_physical_combined_score: Int
