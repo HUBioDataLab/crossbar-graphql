@@ -449,7 +449,7 @@ type Phenotype @node {
       direction: OUT
       properties: "Phenotype_is_associated_with_disease"
     )
-  proteinIsAssociatedWithPhenotypeReverse: [Phenotype!]!
+  proteinIsAssociatedWithPhenotypeReverse: [Protein!]!
     @relationship(
       type: "Protein_is_associated_with_phenotype"
       direction: IN
