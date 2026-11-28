@@ -823,6 +823,17 @@ type Drug_targets_protein @relationshipProperties {
   source: [String!]
   stitch_combined_score: Float
 }
+
+###
+# Graph totals, read from the neo4j count store
+###
+
+type Query {
+  nodeCount: Int!
+    @cypher(statement: "MATCH (n) RETURN count(n) AS c", columnName: "c")
+  relationshipCount: Int!
+    @cypher(statement: "MATCH ()-[r]->() RETURN count(r) AS c", columnName: "c")
+}
 `
 
 const driver = neo4j.driver(
