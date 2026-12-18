@@ -110,6 +110,7 @@ type Compound @node {
   inchikey: String
   qed_score: Float
   selformer_embedding: [Float!]
+  molformer_embedding: [Float!]
   smiles: String
   species: String
   type: String
@@ -205,6 +206,7 @@ type Drug @node {
   pubchem: String
   rxcui: String
   selformer_embedding: [Float!]
+  molformer_embedding: [Float!]
   smiles: String
   zinc: String
   diseaseIsTreatedByDrugReverse: [Disease!]!
@@ -768,6 +770,7 @@ type Protein_part_of_cellular_component @relationshipProperties {
 }
 
 type Protein_take_part_in_pathway @relationshipProperties {
+  evidence_code: String
   source: String
 }
 
@@ -785,11 +788,12 @@ type Protein_take_part_in_pathway @relationshipProperties {
 
 type Drug_downregulates_gene @relationshipProperties {
   references: [String!]
+  source: [String!]
 }
 
 type Drug_has_side_effect @relationshipProperties {
   frequency: String
-  proportional_reporting_ratio: Float
+  proportional_reporting_ratio: String
   source: [String!]
 }
 
@@ -799,6 +803,7 @@ type Drug_has_target_in_pathway @relationshipProperties {
 
 type Drug_upregulates_gene @relationshipProperties {
   references: [String!]
+  source: [String!]
 }
 
 type Drug_interacts_with_drug @relationshipProperties {
